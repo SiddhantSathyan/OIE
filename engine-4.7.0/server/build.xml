@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!-- Tombstone: the Ant build was replaced by Gradle in June 2026. -->
+<project name="oie-ant-build-removed" default="removed">
+	<target name="removed">
+		<fail>
+The Ant build has been replaced by Gradle.
+
+    ./gradlew build          (run from the repository root)
+    gradlew.bat build        (on Windows)
+
+See CONTRIBUTING.md for build, test, and release commands.
+		</fail>
+	</target>
+</project>

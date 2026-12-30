@@ -1,0 +1,40 @@
+services:
+  oie-engine:
+    build:
+      context: ./engine-4.7.0
+      dockerfile: Dockerfile
+    image: oie:local
+    container_name: oie-engine
+    restart: unless-stopped
+    ports:
+      - "8443:8443"
+    environment:
+      - _MP_SERVER_INITIALADMINPASSWORD=YourStrongPassword123!
+      # Optional: adjust JVM heap size if needed
+      # - VMOPTIONS=-Xmx1g
+    volumes:
+      - oie-appdata:/opt/engine/appdata
+      - ./custom-extensions:/opt/engine/custom-extensions
+    networks:
+      - oie-net
+
+  oie-web-client:
+    image: gibson9583/oie-web-client:latest
+    container_name: oie-web-client
+    restart: unless-stopped
+    ports:
+      - "3030:3030"
+    environment:
+      - OIE_URL=https://oie-engine:8443
+      - OIE_VERIFY_TLS=false
+    depends_on:
+      - oie-engine
+    networks:
+      - oie-net
+
+volumes:
+  oie-appdata:
+
+networks:
+  oie-net:
+    driver: bridge
